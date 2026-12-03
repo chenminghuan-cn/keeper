@@ -26,13 +26,7 @@
 
 ## 怎么搭的
 
-```mermaid
-flowchart LR
-    LOG["云日志服务<br/>原始事件"] -->|"拉取"| STG["stg 暂存层"]
-    STG -->|"按小时解析"| DWD["dwd 明细层<br/>事件 · 订单 · 归因"]
-    DWD -->|"物化视图"| DWS["dws 汇总层"]
-    DIM["dim 维度与口径层<br/>项目 · 事件 · 指标 · 坑"] -.-> DWD
-```
+<img src="assets/flow.png" alt="数仓分层" width="100%">
 
 应用本身是 pi-cloud 上的一个 serverless 微应用，和 ClickHouse 在同一个内网里直连。
 
